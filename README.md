@@ -1,12 +1,41 @@
 # gatepass-verify
 
-Offline checks for authorization receipts. One file in, one verdict per record.
+[![npm version](https://img.shields.io/npm/v/gatepass-verify.svg)](https://www.npmjs.com/package/gatepass-verify)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/node/v/gatepass-verify.svg)](https://nodejs.org)
+
+Offline checks for authorization receipts. One file in, one verdict per record. No account, no network, no install step beyond `npx`.
+
+Part of [GatePass](https://usegatepass.com), the fail-closed approval gate and Decision Record for AI agent actions. Source for the rest of GatePass is at [github.com/Swap-neil-spec/gatepass](https://github.com/Swap-neil-spec/gatepass).
+
+## Quickstart (30 seconds)
 
 ```bash
 npx gatepass-verify --sample
 ```
 
 The command does not use the network. It checks a sample Keel permit shipped with the package, using a fixed clock of 2026-06-01T00:00:00Z, and prints one verdict per record. Exit 0 means every record is valid.
+
+Example output:
+
+```text
+fixtures/keel/narrow.json
+[1] Valid  keel-permit  22222222-2222-4222-8222-222222222222
+    Permit decision allow passed the checks that were supplied.
+    pass  fields  permit-v1 required fields are present
+    pass  binding_request_hash  request bytes match binding_request_hash
+    pass  expiry  expires at 2026-12-31T00:00:00Z
+    pass  attenuation  root permit. No parent to compare.
+    pass  revocation  no revocation event for this permit or its parents
+[2] Valid  keel-permit  33333333-3333-4333-8333-333333333333
+    Permit decision allow passed the checks that were supplied.
+    pass  fields  permit-v1 required fields are present
+    pass  binding_request_hash  request bytes match binding_request_hash
+    pass  expiry  expires at 2026-12-31T00:00:00Z
+    pass  attenuation  child authority is narrower than the parent under authority-envelope.v0
+    pass  revocation  no revocation event for this permit or its parents
+2 records, 2 valid
+```
 
 This tool checks a receipt you already have. It does not sit in front of a tool call, and it does not open a network connection.
 
